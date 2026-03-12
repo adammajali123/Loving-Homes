@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loving Homes - Purchase</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>Loving Homes</h1>
+      <p class="tagline">A safe and comfortable dog hotel</p>
+
+      <button class="mode-btn" onclick="toggleLanguage()">AR</button>
+      <button class="mode-btn" onclick="toggleDarkMode()">Dark Mode</button>
+
+      <div class="user-area">
+        <p id="userDisplay" class="user-name"></p>
+        <button class="mode-btn logout-btn" onclick="logout()">Logout</button>
+      </div>
+
+      <nav>
+        <ul class="menu">
+          <li><a href="home.html" id="navHome">Home</a></li>
+          <li class="dropdown">
+            <a href="#" id="navMore">More</a>
+            <ul class="dropdown-content">
+              <li><a href="services.html">Services</a></li>
+              <li><a href="features.html">Hotel Features</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="contact.html">Contact / Booking</a></li>
+              <li><a href="contactus.html">Contact Us</a></li>
+              <li><a href="subscriptions.html">Subscriptions</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section light">
+    <div class="container">
+      <div class="booking-box">
+        <h2>Purchase Plan</h2>
+        <p id="selectedPlanText"></p>
+
+        <form onsubmit="completePurchase(event)">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" required>
+
+          <label for="email">Email Address</label>
+          <input type="email" id="email" required>
+
+          <label for="address">Address</label>
+          <input type="text" id="address" required>
+
+          <label for="city">City</label>
+          <input type="text" id="city" required>
+
+          <label for="payment">Payment Method</label>
+          <select id="payment" required>
+            <option value="">Select payment method</option>
+            <option value="Cash">Cash</option>
+            <option value="Visa">Visa</option>
+          </select>
+
+          <button type="submit" class="btn">Complete Purchase</button>
+        </form>
+
+        <p id="purchaseMessage" style="margin-top:15px; font-weight:bold;"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Loving Homes Dog Hotel</p>
+    </div>
+  </footer>
+
+  <script>
+    const selectedPlan = localStorage.getItem("selectedPlan");
+    if(selectedPlan){
+      document.getElementById("selectedPlanText").textContent = "Selected Plan: " + selectedPlan;
+    }
+
+    function completePurchase(event){
+      event.preventDefault();
+      document.getElementById("purchaseMessage").textContent = "Purchase completed successfully.";
+    }
+
+    function logout(){
+      window.location.href = "index.html";
+    }
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

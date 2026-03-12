@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loving Homes - Contact / Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>Loving Homes</h1>
+      <p class="tagline">A safe and comfortable dog hotel</p>
+
+<button class="mode-btn" onclick="toggleDarkMode()">Dark Mode</button>
+<button class="mode-btn" onclick="toggleLanguage()">AR</button>
+      <div class="user-area">
+<p id="userDisplay" class="user-name"></p>
+<button class="mode-btn logout-btn" onclick="logout()">Logout</button>
+</div>
+
+      <nav>
+        <ul class="menu">
+          <li><a href="home.html" id="navHome">Home</a></li>
+
+          <li class="dropdown">
+            <a href="#" id="navMore">More</a>
+            <ul class="dropdown-content">
+              <li><a href="services.html">Services</a></li>
+              <li><a href="features.html">Hotel Features</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+              <li><a href="contact.html">Contact / Booking</a></li>
+              <li><a href="contactus.html">Contact Us</a></li>
+              <li><a href="subscriptions.html">Subscriptions</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <p id="userDisplay" class="user-name"></p>
+    </div>
+  </header>
+
+  <section class="section light">
+    <div class="container">
+      <h2 id="contactTitle">Contact / Booking</h2>
+
+      <div class="image-center">
+        <img src="images/contact.jpg" alt="Contact page image" class="home-img">
+      </div>
+
+      <div class="booking-box">
+        <h2 id="formTitle">Booking Form</h2>
+        <p id="formText">Please fill in the information below to book a place for your dog.</p>
+
+        <form>
+          <label for="name" id="labelName">Full Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required>
+
+          <label for="email" id="labelEmail">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+
+          <label for="dog" id="labelDog">Dog Name</label>
+          <input type="text" id="dog" placeholder="Enter your dog's name" required>
+
+          <label for="date" id="labelDate">Booking Date</label>
+          <input type="date" id="date" required>
+
+          <label for="message" id="labelMessage">Additional Notes</label>
+          <textarea id="message" rows="4" placeholder="Write any additional details"></textarea>
+
+          <button type="submit" class="btn" id="submitBtn">Book Now</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Loving Homes Dog Hotel</p>
+    </div>
+  </footer>
+
+  <script>
+    const modeButton = document.getElementById("modeToggle");
+
+    modeButton.addEventListener("click", function () {
+      document.body.classList.toggle("dark-mode");
+
+      if (document.body.classList.contains("dark-mode")) {
+        modeButton.textContent = "Light Mode";
+      } else {
+        modeButton.textContent = "Dark Mode";
+      }
+    });
+
+
+    function logout() {
+      window.location.href = "index.html";
+    }
+
+    const user = localStorage.getItem("username");
+    if (user) {
+      document.getElementById("userDisplay").textContent = "👤 " + user;
+    }
+  </script>
+<script src="script.js"></script>
+</body>
+</html>

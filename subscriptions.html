@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscriptions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<div class="container">
+
+<h1>Loving Homes</h1>
+<p class="tagline">A safe and comfortable dog hotel</p>
+
+<button class="mode-btn" onclick="toggleLanguage()">AR</button>
+<button class="mode-btn" onclick="toggleDarkMode()">Dark Mode</button>
+
+<p id="userDisplay" class="user-name"></p>
+
+<button class="mode-btn" onclick="logout()">Logout</button>
+
+<nav>
+<ul class="menu">
+<li><a href="home.html" id="navHome">Home</a></li>
+
+<li class="dropdown">
+<a href="#" id="navMore">More</a>
+
+<ul class="dropdown-content">
+<li><a href="services.html">Services</a></li>
+<li><a href="features.html">Hotel Features</a></li>
+<li><a href="gallery.html">Gallery</a></li>
+<li><a href="contact.html">Booking</a></li>
+<li><a href="subscriptions.html">Subscriptions</a></li>
+</ul>
+
+</li>
+</ul>
+</nav>
+
+</div>
+</header>
+
+
+<section class="section light">
+
+<div class="container">
+
+<h2 id="subscriptionsTitle">Subscriptions</h2>
+
+<div class="cards">
+
+
+<div class="card">
+
+<h3 id="plan1Title">Basic Plan</h3>
+
+<p id="plan1Text">
+1 week stay for your dog.
+</p>
+
+<p><strong>JD 50</strong></p>
+
+<button class="btn" id="plan1Btn"
+onclick="choosePlan('Basic Plan - JD 50')">
+Choose Plan
+</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h3 id="plan2Title">Standard Plan</h3>
+
+<p id="plan2Text">
+2 weeks stay with daily care.
+</p>
+
+<p><strong>JD 90</strong></p>
+
+<button class="btn" id="plan2Btn"
+onclick="choosePlan('Standard Plan - JD 90')">
+Choose Plan
+</button>
+
+</div>
+
+
+
+<div class="card">
+
+<h3 id="plan3Title">Premium Plan</h3>
+
+<p id="plan3Text">
+1 month stay with full care and activities.
+</p>
+
+<p><strong>JD 150</strong></p>
+
+<button class="btn" id="plan3Btn"
+onclick="choosePlan('Premium Plan - JD 150')">
+Choose Plan
+</button>
+
+</div>
+
+
+
+</div>
+</div>
+
+</section>
+
+
+<footer>
+
+<div class="container">
+
+<p>© 2026 Loving Homes Dog Hotel</p>
+
+</div>
+
+</footer>
+
+
+<script>
+
+function choosePlan(plan){
+
+localStorage.setItem("selectedPlan", plan);
+
+window.location.href = "purchase.html";
+
+}
+
+
+function logout(){
+
+window.location.href = "index.html";
+
+}
+
+</script>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
